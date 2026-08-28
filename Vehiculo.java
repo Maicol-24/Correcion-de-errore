@@ -1,57 +1,66 @@
 
-class VehiculoElectrico extends Vehiculo {
-    private double capacidadBateriaKWh;
-    private int autonomiaKm;
-    private char tipoCargador;
-    private long garantiaMeses;
+class Vehiculo {
+    protected String marca;
+    protected int anioFabricacion;
+    protected double precioBase;
+    protected boolean importado;
 
-    public VehiculoElectrico() {
-        capacidadBateriaKWh = 40.0;
-        autonomiaKm = 300;
-        tipoCargador = 'A';
-        garantiaMeses = 36;
+    public Vehiculo() {
+        marca = "Sin marca";
+        anioFabricacion = 2024;
+        precioBase = 0.0;
+        importado = false;// falta esto 
     }
 
-    public VehiculoElectrico(double capacidadBateriaKWh, int autonomiaKm) {
-        this.capacidadBateriaKWh = capacidadBateriaKWh;
-        this.autonomiaKm = autonomiaKm;
-        tipoCargador = 'A';
-        garantiaMeses = 24;
+    public Vehiculo(String marca, int anioFabricacion) {
+        this.marca = marca;
+        this.anioFabricacion = anioFabricacion;
+        precioBase = 50000000;
+        importado = false;
     }
 
-    public VehiculoElectrico(String marca, int anioFabricacion, double capacidadBateriaKWh,
-                              int autonomiaKm, char tipoCargador) {
-        super(marca, anioFabricacion);
-        this.capacidadBateriaKWh = capacidadBateriaKWh;
-        // this.autonomiaKm = (int) capacidadBateriaKWh;
-        this.autonomiaKm = autonomiaKm; // Corregido para usar el parámetro correcto
-        this.tipoCargador = tipoCargador;
-        garantiaMeses = 36;
+    public Vehiculo(String marca, int anioFabricacion, double precioBase) {
+        this.marca = marca;
+        this.anioFabricacion = anioFabricacion;
+        this.precioBase = precioBase;
+        importado = false;
     }
 
-    public VehiculoElectrico(String marca, int anioFabricacion, double precioBase,
-                              boolean importado, double capacidadBateriaKWh,
-                              int autonomiaKm, char tipoCargador, long garantiaMeses) {
-        super(marca, anioFabricacion, precioBase, importado);
-        this.capacidadBateriaKWh = capacidadBateriaKWh;
-        this.autonomiaKm = autonomiaKm;
-        this.tipoCargador = tipoCargador; 
-        //int garantiaMeses = 12;  esto no va 
-        this.garantiaMeses = garantiaMeses; // Eliminada la redeclaración local que ocultaba el parámetro
-        
+    public Vehiculo(String marca, int anioFabricacion, double precioBase, boolean importado) {
+        this.marca = marca;
+        this.anioFabricacion = anioFabricacion;
+        this.importado = importado;
+        this.precioBase = precioBase * (importado ? 1.19 : 1.0);
+//this.precioBase = precioBase * (importado = true ? 1.19 : 1.0);
     }
 
-    public double getCapacidadBateriaKWh() {
-        return capacidadBateriaKWh;
+    public String getMarca() {
+        return marca;
     }
 
-    public int getAutonomiaKm() {
-        return autonomiaKm;
+    public double getPrecioBase() {
+       // double precioBase = 0; esto no va 
+        return precioBase; // retorna el atributo de la clase
     }
 
-    public String toString(boolean detallado) {
-        return super.toString() + " | bateria=" + capacidadBateriaKWh
-                + "kWh, autonomia=" + autonomiaKm + "km, cargador=" + tipoCargador
-                + ", garantia=" + garantiaMeses + " meses";
+    public boolean esImportado() {
+        return importado;
+    }
+// public boolean equals(Object obj) {
+     //   Vehiculo otro = (Vehiculo) obj;
+      //  return this.marca == otro.marca;
+    //}  todo esto esta incorrecto falta la comparacion del string
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Vehiculo otro = (Vehiculo) obj;
+        return java.util.Objects.equals(this.marca, otro.marca); // comparación de Strings
+    }
+
+    @Override
+    public String toString() {
+        return "Vehiculo [marca=" + marca + ", anio=" + anioFabricacion
+                + ", precioBase=" + precioBase + ", importado=" + importado + "]";
     }
 }
